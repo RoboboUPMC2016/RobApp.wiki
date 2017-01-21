@@ -1,4 +1,4 @@
-# **Manuel du Développeur :**
+****# **Manuel du Développeur :**
 # **RobApp** 
 
 ## **Sommaire**
@@ -36,6 +36,37 @@ Pour installer le projet avec git :
 * Félicitations : Vous avez installé le projet
 
 ###  3. Fonctionnement
+
+ L'application offre plusieurs fonctionnalités dont nous allons parler plus en détails dans cette partie. Comme nous l'avons indiqué dans l'introduction le but de ce projet est de facilité l'utilisation de robot et la création de comportements.
+Pour atteindre cet objectif nous avons du créer un système de gestion de comportements. Nous avons aussi mis en place un moyen de de télécharger et d'importer des comportement et de les charger dynamiquement pour les exécuter depuis notre applications. Il fallait aussi permettre aux utilisateurs de partager des informations sur les comportements
+facilement depuis l'application.
+
+#### A.La gestion des comportements
+
+Nous avons développé en parallèle de ce projet le framework RobDev. Le framework RobDev permet de créer des comportements réactifs pour les robots. Il fallait donc implémenter le framework dans l'application en gardant en tête cette particularité. Nous avons mis en place notre système propre système pour gérer l'exécution des comportements.
+Nous avons essayé de mettre en place un système de handler (<strong>Un peu<strong> comme les signaux en C) pour gérer les évènements. On définit un comportement "principal" qui va être exécuté et on définit des handlers pour gérer des évènements. Le comportement "principal" s'exécute et est suspendu lors de l'arrivée d'un évènement si cet évènement à un handler associé. Lors que la fonction associée au handler est terminée on reprend l'exécution du comportement "principal" là où elle a été suspendue.
+
+Un handler n'est actif que dans les fonctions où il est défini. On peut définir des handlers pour des évènements dans un handler. Nous avons fait c'est choix de conception, car nous voulions laisser la possibilité à l'utilisateur d'imbriquer des handlers pour essayer d'obtenir des comportements plus complexes et plus intéressants.  
+
+Exemple 1 :
+Le comportement C définit la fonction F comme handler de l'évènement E1. 
+Dans la fonction F on ne définit pas de handler pour les évènements.
+
+Durant l'exécution du comportement E1 se produit. L'exécution du comportement se suspend et on exécute le handler E1 c'est-à-dire la fonction F.
+Pendant l'exécution de F si E si produit F continue de s'exécuter (C'est la même chose pour tout évènement qui pourrait se produire, car aucun handler n'est défini).
+Une fois F fini on retourne à l'exécution du comportement de base.
+
+Exemple 2 : 
+Cette fois dans F nous définissons la fonction G comme handler de l'évènement E1 et H comme handler de E2.
+
+Durant l'exécution du comportement E2 se produit. L'exécution du comportement n'est pas suspendue, car le handler de E1 est défini dans F est pas dans le comportement de base.
+Maintenant l'évènement E1 se produit, alors comme dans le premier exemple on suspend l'exécution du comportement et on exécute F. Pendant l'exécution de F l'évènement de E se produit, cette fois F est suspendue et la fonction G est exécutée. Une fois G fini on reprend l'exécution de F. C'est la même chose si E2 se produit, comme l'évènement E2 a un handler dans F, F sera suspendu et H exécuté. Une fois F terminé on reprend l'exécution du comportement de base.
+   
+
+
+
+#### B. Télécharger et importer des comportements
+#### C. Le partage
 
 ###  4. Organisation du code
 
@@ -80,7 +111,7 @@ Dans le package adapter vous trouverez deux classes BehaviorAdapter et FileExplo
 
 - FileExplorerAdapter : Ici, l'adapter crée les vues de la ListView de l'activité FileExplorerActivity. Chaque vue contient le nom du fichier et une image permettant de déterminer si c'est un fichier ou un répertoire.
 
-#### c. Le package dialog
+##### c. Le package dialog
 
 Ce package fournit plusieurs classes pour créer des boites de dialogues.
 
@@ -90,7 +121,7 @@ Ce package fournit plusieurs classes pour créer des boites de dialogues.
 
 - RobDeviceSelectionDialog : Boite de dialogue pour sélectionner le périphérique à utiliser pour la connexion bluetooth.
 
-#### d. Le package listener
+##### d. Le package listener
 
 Dans le dernier sous-package on trouve des listeners utilisés pas l'activité FileExplorerActivity.
 
@@ -99,6 +130,8 @@ Dans le dernier sous-package on trouve des listeners utilisés pas l'activité F
 - FileExplorerLongListener : C'est un OnLongClickListener utilisé pour les fichiers et les dossier affichés par l'activité. Ce listener est utilisé pour importer le fichier.
 
 ####   B. Les comportements 
+
+
 ####   C. Autres
 ###  5. Évolution du code
 
