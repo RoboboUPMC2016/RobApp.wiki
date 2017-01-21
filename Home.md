@@ -71,7 +71,7 @@ facilement depuis l'application.
 #### A.La gestion des comportements
 
 Nous avons développé en parallèle de ce projet le framework RobDev. Le framework RobDev permet de créer des comportements réactifs pour les robots. Il fallait donc implémenter le framework dans l'application en gardant en tête cette particularité. Nous avons mis en place notre système propre système pour gérer l'exécution des comportements.
-Nous avons essayé de mettre en place un système de handler (<strong>Un peu<strong> comme les signaux en C) pour gérer les évènements. On définit un comportement "principal" qui va être exécuté et on définit des handlers pour gérer des évènements. Le comportement "principal" s'exécute et est suspendu lors de l'arrivée d'un évènement si cet évènement à un handler associé. Lors que la fonction associée au handler est terminée on reprend l'exécution du comportement "principal" là où elle a été suspendue.
+Nous avons essayé de mettre en place un système de handler (<strong>Un peu</strong> comme les signaux en C) pour gérer les évènements. On définit un comportement "principal" qui va être exécuté et on définit des handlers pour gérer des évènements. Le comportement "principal" s'exécute et est suspendu lors de l'arrivée d'un évènement si cet évènement à un handler associé. Lors que la fonction associée au handler est terminée on reprend l'exécution du comportement "principal" là où elle a été suspendue.
 
 Un handler n'est actif que dans les fonctions où il est défini. On peut définir des handlers pour des évènements dans un handler. Nous avons fait c'est choix de conception, car nous voulions laisser la possibilité à l'utilisateur d'imbriquer des handlers pour essayer d'obtenir des comportements plus complexes et plus intéressants.  
 
@@ -98,7 +98,7 @@ Pour jeter un œil au code il faut regarder les classes ExecutionManager, Execut
 Le premier problème que l'on a rencontré est que nous n'avons pas trouvé d'outil pour faire de la compilation dynamique dans un mobile Android. De plus, ce genre d'outil aurait tout de suite apporté énormément de problèmes sécurités. Nous avons donc créé un serveur ([RobDex](https://github.com/RoboboUPMC2016/RobDex)) pour compiler les comportements. L'utilisation de ce serveur complètement masqué aux utilisateurs. L'utilisateur qui télécharge un comportement depuis le réseau [RobHub](https://github.com/RoboboUPMC2016/RobHub/wiki) télécharge directement un comportement compiler et l'enregistre dans sont smartphone. Le comportement peut ensuite être lancé depuis l'application.
 
 L'utilisateur peut s'il le souhaite importer un comportement compilé dans l'application. Il lui suffit de mettre le comportement dans le téléphone puis de l'application de l'importer ensuite il pourra l'utiliser.
-<strong>Le fichier .dex doit avoir le même nom que la classe<strong>
+<strong>Le fichier .dex doit avoir le même nom que la classe</strong>
 Pour compiler un comportement manuellement : 
 
 * Compiler le .java vers un .class en utilisant le jar de RobDev.(Commande javac )
