@@ -47,20 +47,20 @@ Ce chapitre vous explique comment récupérer le projet pour travailler dessus. 
 
 Pour installer le projet avec git : 
 
-* Lancer Git Bash.
-* Placer vous dans le répertoire de votre choix.
-* Lancer la commande : git clone https://github.com/RoboboUPMC2016/RobApp.git
-* Lancer Android Studio et ouvrez le projet.
-* Lancer un clean sur le projet :  Build -> Clean Project (Optionnel)
-* Félicitations : Vous avez installé le projet
+** Lancer Git Bash.
+** Placer vous dans le répertoire de votre choix.
+** Lancer la commande : git clone https://github.com/RoboboUPMC2016/RobApp.git
+** Lancer Android Studio et ouvrez le projet.
+** Lancer un clean sur le projet :  Build -> Clean Project (Optionnel)
+** Félicitations : Vous avez installé le projet
 
 ####   B. Manuel
 
-* Télécharger le [projet](https://github.com/RoboboUPMC2016/RobApp/archive/master.zip)
-* Décompresser l'archive dans le dossier de votre choix
-* Lancer Android Studio et ouvrez le projet
-* Lancer un clean sur le projet :  Build -> Clean Project (Optionnel)
-* Félicitations : Vous avez installé le projet
+** Télécharger le [projet](https://github.com/RoboboUPMC2016/RobApp/archive/master.zip)
+** Décompresser l'archive dans le dossier de votre choix
+** Lancer Android Studio et ouvrez le projet
+** Lancer un clean sur le projet :  Build -> Clean Project (Optionnel)
+** Félicitations : Vous avez installé le projet
 
 ###  3. Fonctionnement
 
@@ -101,8 +101,8 @@ L'utilisateur peut s'il le souhaite importer un comportement compilé dans l'app
 <strong>Le fichier .dex doit avoir le même nom que la classe</strong>
 Pour compiler un comportement manuellement : 
 
-* Compiler le .java vers un .class en utilisant le jar de RobDev.(Commande javac )
-* Comipler le .class vers un .dex (Commande dx)
+** Compiler le .java vers un .class en utilisant le jar de RobDev.(Commande javac )
+** Comipler le .class vers un .dex (Commande dx)
 
 Exemple : 
 
@@ -110,13 +110,9 @@ javac -source 1.7 -target 1.7 -cp RobDev.jar DummyRobot.java
 dx --dex --output="DummyRobot.dex" "DummyRobot.class"
 
 #### C.Le partage
+
+Le partage de vidéos ne se fait pas directement depuis l'application tous les comportements téléchargé sur RobHub on un QRcode qui permet de se rediriger sur la page du comportement via un navigateur. Une fois sur la page l'utilisateur peut noter le comportement partager ou regarder des vidéos sur le comportement. Depuis le navigateur l'utilisateur aura accès à toutes les fonctionnalités de RobHub.
    
-
-
-
-#### B. Télécharger et importer des comportements
-#### C. Le partage
-
 ###  4. Organisation du code
 
 Nous allons parler de l'organisation du code, le code est découpé en trois packages principaux pour plus de lisibilité.
