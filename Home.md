@@ -16,11 +16,15 @@
 #####      c. dialog
 #####      d. listener
 ####    B. Les comportements - behaviors
-#####      a. app
-#####      a. app
- 
+#####      a. actions
+#####      b. exceptions
+#####      c. executions
+#####      d. interfaces
+#####      e. item
+#####      f. listener
+#####      g. loader
+#####      h. natives
 ####    C. Autres - utils
-
 ###  5. Évolution
      
      
