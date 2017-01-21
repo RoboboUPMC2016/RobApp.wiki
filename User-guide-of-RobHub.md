@@ -22,6 +22,15 @@ The last project is [RobDex] (https://github.com/RoboboUPMC2016/RobDex), this pr
 
 ###  1. Connection interface
 
+The connection interfaces are the different HMIs of our authentication system, which allows registration for new users or the connection if we have an account.
+
+####   A. Signin
+
+![signin](https://cloud.githubusercontent.com/assets/22613169/22176247/db18dc64-dffd-11e6-87d0-3699961a9761.png)
+
+
+
+
 
 
 
