@@ -89,7 +89,25 @@ Cette fois dans F nous définissons la fonction G comme handler de l'évènement
 Durant l'exécution du comportement E2 se produit. L'exécution du comportement n'est pas suspendue, car le handler de E1 est défini dans F est pas dans le comportement de base.
 Maintenant l'évènement E1 se produit, alors comme dans le premier exemple on suspend l'exécution du comportement et on exécute F. Pendant l'exécution de F l'évènement de E se produit, cette fois F est suspendue et la fonction G est exécutée. Une fois G fini on reprend l'exécution de F. C'est la même chose si E2 se produit, comme l'évènement E2 a un handler dans F, F sera suspendu et H exécuté. Une fois F terminé on reprend l'exécution du comportement de base.
 
+Pour régler les problèmes de synchronisation et de concurrence on à simulé le principe des sémaphores avec du java. Pour empêcher de l'exécution de plusieurs handler en parallèle.
+
+Pour jeter un œil au code il faut regarder les classes ExecutionManager, ExecutionContext et Acts
+
 #### B.Téléchargement et importation de comportement
+
+Le premier problème que l'on a rencontré est que nous n'avons pas trouvé d'outil pour faire de la compilation dynamique dans un mobile Android. De plus, ce genre d'outil aurait tout de suite apporté énormément de problèmes sécurités. Nous avons donc créé un serveur ([RobDex](https://github.com/RoboboUPMC2016/RobDex)) pour compiler les comportements. L'utilisation de ce serveur complètement masqué aux utilisateurs. L'utilisateur qui télécharge un comportement depuis le réseau [RobHub](https://github.com/RoboboUPMC2016/RobHub/wiki) télécharge directement un comportement compiler et l'enregistre dans sont smartphone. Le comportement peut ensuite être lancé depuis l'application.
+
+L'utilisateur peut s'il le souhaite importer un comportement compilé dans l'application. Il lui suffit de mettre le comportement dans le téléphone puis de l'application de l'importer ensuite il pourra l'utiliser.
+<strong>Le fichier .dex doit avoir le même nom que la classe<strong>
+Pour compiler un comportement manuellement : 
+
+* Compiler le .java vers un .class en utilisant le jar de RobDev.(Commande javac )
+* Comipler le .class vers un .dex (Commande dx)
+
+Exemple : 
+
+javac -source 1.7 -target 1.7 -cp RobDev.jar DummyRobot.java
+dx --dex --output="DummyRobot.dex" "DummyRobot.class"
 
 #### C.Le partage
    
