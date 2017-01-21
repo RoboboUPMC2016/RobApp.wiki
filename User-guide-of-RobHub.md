@@ -83,9 +83,13 @@ This interface allows to have the behavior QRcode.
 
 This interface is made to allow the user of RobHub to add their behaviors developed in the social network.
 1.Label: This is the name of the behavior
+
 2.Description: This is the description of the behavior
+
 3.Behavourfile.java: Indicates that the behavior that should be downloaded should take the .java extension.
+
 4.Browse: Button to find the file you want to download.
+
 5.Add: Button let the addition of the behavior to RobHub
 
 
