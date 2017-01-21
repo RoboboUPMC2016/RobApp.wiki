@@ -35,6 +35,8 @@ This interface allows the various users already joining with RobHub to access th
 
 ![signup](https://cloud.githubusercontent.com/assets/22613169/22176261/55b0a146-dffe-11e6-927a-58e195ddb328.png)
 
+This interface allows users to register for the first time on the social network RobHub by indicating their nickname, surname and first name and password which will be used to authenticate each use of RobHub.
+
 
 
 
