@@ -35,7 +35,9 @@ Pour installer le projet avec git :
 * Lancer un clean sur le projet :  Build -> Clean Project (Optionnel)
 * Félicitations : Vous avez installé le projet
 
-###  3. Organisation du code
+###  3. Fonctionnement
+
+###  4. Organisation du code
 
 Nous allons parler de l'organisation du code, le code est découpé en trois packages principaux pour plus de lisibilité.
 Nous détaillons chaque le contenue des packages dans les parties suivantes.
@@ -43,17 +45,46 @@ Nous détaillons chaque le contenue des packages dans les parties suivantes.
 #### A. L'Application
 Ce package est décomposé en quatre sous-packages, app, adapter, dialog et listener.
 Il continent toutes les classes utilisées pour l'application c'est-à-dire les activités et ce qui leur est nécessaire pour fonctionner.
+
+##### a. Le package app  
   
 Dans le package app vous trouverez toutes les classes des activités de l'application.
-* BaseActivity : L'activité de base , elle permet de gérer la partie commune de toutes les activités, le NavigationDrawer. Toutes nos activité ont un navigation drawer commun, pour simplifier sa création nous avons créé la classe BaseActivity qui permet de gérer la création et la gestion du navigation drawer. Si vous souhaitez créer une activité avec le même navigation drawer vous devez étendre cette classe et appeler la fonction setupNavigationDrawer après avoir définit le layout dans la fonction onCreate. Il faut aussi que vous définissiez les fichiers layout de votre activité correctement en appelant bien le le fichier du navigation drawer. Vous trouverez des exemples en regardant les layouts de nos activités. 
+- BaseActivity : L'activité de base , elle permet de gérer la partie commune de toutes les activités, le NavigationDrawer. Toutes nos activité ont un navigation drawer commun, pour simplifier sa création nous avons créé la classe BaseActivity qui permet de gérer la création et la gestion du navigation drawer. Si vous souhaitez créer une activité avec le même navigation drawer vous devez étendre cette classe et appeler la fonction setupNavigationDrawer après avoir définit le layout dans la fonction onCreate. Il faut aussi que vous définissiez les fichiers layout de votre activité correctement en appelant bien le le fichier du navigation drawer. Vous trouverez des exemples en regardant les layouts de nos activités. 
 
 Exemple :   
 `super.onCreate(savedInstanceState);`   
 `setContentView(R.layout.activity_behavior);`   
 `setupDrawer();`
 
+- BehaviorActivity : C'est l'activité pour lancer un comportement, elle permet de lancer un comportement et de l'arrêter. Elle affiche l'émotion du robot durant le comportement.
+
+- DownloadBehaviorActivity : Cette activité gère le téléchargement de comportements. Elle fait une requête au serveurRobHub pour récupérer la liste des comportements téléchargeables puis les affiche. On peut ensuite cliquer sur un comportement pour le télécharger. Le comportement est enregistré dans le répertoire privé (downloaded_behavior) de l'application. Pour éviter le problème de renommage des fichiers ayant le même nom chaque comportement est enregistré dans un sous répertoire  dont le nom est l'identifiant du comportement sur RobHub.
+
+Exemple : 
+Le comportement Danse avec l'identifiant 1 et le fichier Danse.dex sera enregistré comme ceci downloader_behavior/1/Danse.dex  
+Un autre comportement Danse avec l'identifiant 2 et le fichier Danse.dex sera enregistré comme ceci downloader_behavior/2/Danse.dex
+
+- FileExplorerActivity : Avec cette activité on peut importer un fichier de comportement compilé qui se trouve sur le téléphone (Carte SD / Mémoire Interne). Ici, nous avons un explorateur de fichier qui permet de parcourir la carte SD ou la mémoire interne du téléphone. Le fichier est copié dans le répertoire privé de l'application, mais cette fois dans le dossier downloaded_behavior. Si l'utilisateur importe un fichier et qu'un fichier avec le même nom existe déjà le fichier sera renommé. Les fichiers importés non pas d'identifiant ils sont tous enregistrés dans le sous répertoire imported.
+
+Exemple : 
+Le fichier Danse.dex est importé  il sera enregistré sous le nom Danse et sera enregistré comme ceci downloader_behavior/imported/Danse.dex  
+Un autre fichier Danse.dex  est importé il sera renommé Danse_1 et sera enregistré comme ceci downloader_behavior/2/Danse.dex
+
+- QRCode Activity : L'activité QRCodeActivity génère un QRCode lié au comportement sélectionné scanné le QRCode permet d'être redirigé sur la page du comportement sélectionné. A partir de cette page l'utilisateur peut noter le comportement, poster et consulter des vidéos sur le comportements  mais aussi voir le code du comportement.
+
+##### b. Le package adapter
+
+Dans le package adapter vous trouverez deux classes BehaviorAdapter et FileExplorerAdapter.
+
+- BehaviorAdapter : L'adapter utilisé pour gérer la liste des comportements. Cet adapter crée les vues des items comportement dans la ListView "nav_behavior" du menu. Chaque vue contient le nom du comportement et une image informant sur le faite que le comportement est un comportement téléchargé (ou importé) ou s'il s'agit d'un comportement de base de l'application.
+
+- FileExplorerAdapter : Ici, l'adapter crée les vues de la ListView de l'activité FileExplorerActivity. Chaque vue contient le nom du fichier et une image permettant de déterminer si c'est un fichier ou un répertoire.
+
+#### c. Le package dialog
+
+#### d. Le package listener
+
 ####   B. Les comportements 
 ####   C. Autres
-###  4. Fonctionnement
 ###  5. Évolution du code
 
