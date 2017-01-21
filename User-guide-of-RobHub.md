@@ -6,11 +6,12 @@ University project carried out in purpose of the UE GPSTL 2016/2017.
 ###  2. Connection interface
 ####    A. Sign in
 ####    B. Sign up
-###  3. Description of behaviour
+###  3. Home Page
+###  4. Description of behaviour
 ####    A. Java code of behavour
 ####    B. Video of behavour
 ####    C. The QR code of behavour
-###  4. Add behavour
+###  5. Add behavour
 
 ###  1. Introduction
 
@@ -36,6 +37,14 @@ This interface allows the various users already joining with RobHub to access th
 ![signup](https://cloud.githubusercontent.com/assets/22613169/22176261/55b0a146-dffe-11e6-927a-58e195ddb328.png)
 
 This interface allows users to register for the first time on the social network RobHub by indicating their nickname, surname and first name and password which will be used to authenticate each use of RobHub.
+
+###  3. Home page
+
+
+![page de comportements](https://cloud.githubusercontent.com/assets/22613169/22176539/06bdfd70-e005-11e6-93fd-9f6ca5dcfca5.png)
+![page de comportementsnoir](https://cloud.githubusercontent.com/assets/22613169/22176540/099db6de-e005-11e6-8c3c-24c97b3bbdab.png)
+
+
 
 
 
