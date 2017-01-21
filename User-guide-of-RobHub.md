@@ -32,7 +32,7 @@ The connection interfaces are the different HMIs of our authentication system, w
 This interface allows the various users already joining with RobHub to access the RobHub homepage.
 
 
-####   A. Signup
+####   B. Signup
 
 ![signup](https://cloud.githubusercontent.com/assets/22613169/22176261/55b0a146-dffe-11e6-927a-58e195ddb328.png)
 
@@ -53,6 +53,16 @@ For the various button at the top of the page:
 2. Loug out: Allows the disconnection of a user from his private space in the site.
 
 3. OkOk: Is the example of a behavior already developed, a click on this icon will redirect you to a page that contains the details of the behavior.
+
+###  4. Description of behaviour
+
+After clicking on the icon of a behavior of choice, one finds a detailed description on this behavior:
+
+####   A. Java code of behavour
+
+![detailofcomportementjavacode](https://cloud.githubusercontent.com/assets/22613169/22176628/f08f3c2e-e006-11e6-939f-d52b1f1aa45c.png)
+
+
 
 
 
