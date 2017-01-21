@@ -47,8 +47,11 @@ This interface allows users to register for the first time on the social network
 This graphical interface contains a list of the behaviors of ROBOBO already ready to be downloaded.
 A description of the various projects related to RobHub (RobApp, RobDex, RobDev).
 For the various button at the top of the page:
+
 1. Add behavior: Allows redirection to the Addbehavour page which allows to add a new behavior and publish it in the home page.
+
 2. Loug out: Allows the disconnection of a user from his private space in the site.
+
 3. OkOk: Is the example of a behavior already developed, a click on this icon will redirect you to a page that contains the details of the behavior.
 
 
