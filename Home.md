@@ -82,7 +82,21 @@ Dans le package adapter vous trouverez deux classes BehaviorAdapter et FileExplo
 
 #### c. Le package dialog
 
+Ce package fournit plusieurs classes pour créer des boites de dialogues.
+
+- BehaviorSelectionDialog : Boite de dialogue pour sélectionner un comportement (C'est ici qu'est utilisé le BehaviorAdapter)
+
+- Launcher : Boite de dialogue pour lancer le comportement. Cette boite de dialogue va créer thread pour lancer le comportement sélectionné.
+
+- RobDeviceSelectionDialog : Boite de dialogue pour sélectionner le périphérique à utiliser pour la connexion bluetooth.
+
 #### d. Le package listener
+
+Dans le dernier sous-package on trouve des listeners utilisés pas l'activité FileExplorerActivity.
+
+- FileExplorerListener : C'est un OnClickListener utilisé pour les fichiers et les dossiers affichés par l'activité. Ce listener est utilisé pour naviguer dans l'arborescence de fichiers  
+
+- FileExplorerLongListener : C'est un OnLongClickListener utilisé pour les fichiers et les dossier affichés par l'activité. Ce listener est utilisé pour importer le fichier.
 
 ####   B. Les comportements 
 ####   C. Autres
