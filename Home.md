@@ -24,7 +24,7 @@
 #####      f. listener
 #####      g. loader
 #####      h. natives
-####    C. Autres - utils
+####    C. Autres - tools
 ###  5. Évolution
      
      
@@ -108,6 +108,11 @@ Exemple :
 
 javac -source 1.7 -target 1.7 -cp RobDev.jar DummyRobot.java
 dx --dex --output="DummyRobot.dex" "DummyRobot.class"
+
+Lors de l'import et du téléchargement de comportement le fichier robapp_behaviors_.xml est édité.
+Dedans on trouve toutes les informations sur les comportements téléchargés et importés.
+
+Ce fichier se trouve dans le dossier downloaded_behavior.
 
 #### C.Le partage
 
@@ -236,7 +241,18 @@ Ce package contient la classe BehaviorClassLoader pour charger dynamiquement une
 
 Ce package contient tous les comportements par défaut de l'application. Nous l'avons utilisé pour tester notre framework, sans avoir à compiler les comportements manuellement avant de les tester.
 
-####   C. Autres
+####   C. tools
+
+Dans ce package nous trouvons des classes outils qui n'avait pas pas leur place dans les autres packages.
+- FileRequest : Permet de faire une requête http et de récupérer un fichier.
+- Utils : En ensemble de fonction pour gérer la copie de fichiers etc.
+- XmlHandler et XMLParser : Deux classes pour gérer le parsing d'un fichier xml.
 
 ###  5. Évolution du code
 
+Nous n'avons pas eu le temps d'implémenter toutes les fonctionnalités que nous voulions. Dans cette partie nous aborderons des fonctionnalités qui pourraient être ajouter plus ou moins facilement au projet.
+
+La première et la plus évidente est la reconnaissance vocal. L'équipe du projet Robobo a préparé le code de leur projet pour pouvoir utiliser la reconnaissance vocal via un smartphone Android. Cet ajout nécessite la mise jour de RobDev.
+
+On pourrait imaginer pouvoir accéder au réseau RobHub depuis l'application directement sans passez par le QRCode.
+Il pourrait
