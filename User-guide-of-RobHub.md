@@ -79,7 +79,9 @@ This interface allows to have the behavior QRcode.
 ###  5. Add behavour
 
 
-![addbehavour](https://cloud.githubusercontent.com/assets/22613169/22176816/1e67e5d0-e00a-11e6-8aac-b59dfe3d1ef9.png)
+![addbehavour](https://cloud.githubusercontent.com/assets/22613169/22176849/94634af4-e00a-11e6-9b4f-2e2e62eee07d.png)
+
+
 
 
 
