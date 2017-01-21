@@ -47,20 +47,20 @@ Ce chapitre vous explique comment récupérer le projet pour travailler dessus. 
 
 Pour installer le projet avec git : 
 
-** Lancer Git Bash.
-** Placer vous dans le répertoire de votre choix.
-** Lancer la commande : git clone https://github.com/RoboboUPMC2016/RobApp.git
-** Lancer Android Studio et ouvrez le projet.
-** Lancer un clean sur le projet :  Build -> Clean Project (Optionnel)
-** Félicitations : Vous avez installé le projet
+* Lancer Git Bash.
+* Placer vous dans le répertoire de votre choix.
+* Lancer la commande : git clone https://github.com/RoboboUPMC2016/RobApp.git
+* Lancer Android Studio et ouvrez le projet.
+* Lancer un clean sur le projet :  Build -> Clean Project (Optionnel)
+* Félicitations : Vous avez installé le projet
 
 ####   B. Manuel
 
-** Télécharger le [projet](https://github.com/RoboboUPMC2016/RobApp/archive/master.zip)
-** Décompresser l'archive dans le dossier de votre choix
-** Lancer Android Studio et ouvrez le projet
-** Lancer un clean sur le projet :  Build -> Clean Project (Optionnel)
-** Félicitations : Vous avez installé le projet
+* Télécharger le [projet](https://github.com/RoboboUPMC2016/RobApp/archive/master.zip)
+* Décompresser l'archive dans le dossier de votre choix
+* Lancer Android Studio et ouvrez le projet
+* Lancer un clean sur le projet :  Build -> Clean Project (Optionnel)
+* Félicitations : Vous avez installé le projet
 
 ###  3. Fonctionnement
 
@@ -91,7 +91,7 @@ Maintenant l'évènement E1 se produit, alors comme dans le premier exemple on s
 
 Pour régler les problèmes de synchronisation et de concurrence on à simulé le principe des sémaphores avec du java. Pour empêcher de l'exécution de plusieurs handler en parallèle.
 
-Pour jeter un œil au code il faut regarder les classes ExecutionManager, ExecutionContext et Acts
+Pour jeter un œil au code il faut regarder les classes ContextManager, ExecutionContext et Acts
 
 #### B.Téléchargement et importation de comportement
 
@@ -101,8 +101,8 @@ L'utilisateur peut s'il le souhaite importer un comportement compilé dans l'app
 <strong>Le fichier .dex doit avoir le même nom que la classe</strong>
 Pour compiler un comportement manuellement : 
 
-** Compiler le .java vers un .class en utilisant le jar de RobDev.(Commande javac )
-** Comipler le .class vers un .dex (Commande dx)
+* Compiler le .java vers un .class en utilisant le jar de RobDev.(Commande javac )
+* Comipler le .class vers un .dex (Commande dx)
 
 Exemple : 
 
@@ -177,7 +177,66 @@ Dans le dernier sous-package on trouve des listeners utilisés pas l'activité F
 
 ####   B. Les comportements 
 
+Dans ce package on trouve le code liée à l'exécution des comportements, on y trouve aussi  l'implémentation du framework RobDev.
+
+#####      a. actions
+
+C'est l'implémentation de RobDev, plus exactement l'implémentation de l'interface Action. Cette classe fait le lien entre les fonctions pour manipuler le robot et celles proposées par le framework. Pour chaque fonction qui manipule le robot on va  utiliser notre système de sémaphore pour verrouiller l'accès au robot afin d'éviter les accès concurrent au robot. Le robot peut effectuer une seule action à la fois, s'il reçoit une action pendant qu'il en fait une il arrête celle qu'il faisait et commence la nouvelle. Pour pouvoir piloter le robot simplement on a rendu les appels de fonction bloquant. Lorsque l'on utilise une fonction qui va communiquer avec le robot (Avancer, Tourner, etc.) la fonction ne se terminera que lorsque l'action aura été terminée.
+Nous avons aussi mis un petit test au début de chaque fonction, on vérifie si un handler s'exécute avant d'effectuer l'action pour ne pas perturber l'exécution du handler. Si le thread qui vérifie si un handler s'exécuter est le dernier handler créer il ne sera pas bloqué tous les autres le seront. Un handler sera bloqué tant que son handler (S'il en a un) n'aura pas terminé son exécution.
+ 
+#####      b. exception
+
+Si l'utilisateur peut lancer un comportement il peut aussi l'arrêter pour ça nous avons utilisé les exceptions de java. Pour augmenter la lisibilité du code des comportements nous avons utilisé des RuntimeException pour ne pas avoir à les déclarer dans la déclaration des fonctions (Et celle du framework). En java, le thread n'est pas interrompu directement lorsque l'on appele la fonction interrupt. Le thread recevra l'InterruptedException quand il fera un wait. Dans notre système on s'appuie sur ce mécanisme pour interrompre le thread. Comme nous avons des wait régulièrement (Lors de la vérification de l'exécution d'un handler, attente de la fin d'une commande, etc.) on arrive à interrompre les différents handlers proprement.  
+
+#####      c. executions
+
+C'est le cœur du système, grâce à ces classes on peut créer les contextes d'exécutions, les supprimer, distribuer les évènements aux différents threads pour appeler les handlers associés.
+
+- ContextManager : Gère les différents contextes d'exécution, un contexte est créé au lancement du comportement puis un nouveau contexte est créé pour chaque handler puis il est supprimé à la fin de l'exécution du handler. On utilise cette classe pour synchroniser les handlers. Les différents handlers vont accéder a leur contexte d'exécution grâce à cette classe.
+
+- Dispatcher : Permet de distribuer les évènements aux différant handlers enregistrés. 
+ 
+- ExecutionContext : Le contexte d'exécution, il possède un thread qui est le thread pour lequel le contexte à été créé, il a aussi un dispatcher, pour enregistrer ses propres handlers sans les mélanger avec ceux des autres contexte. 
+
+
+#####      d. interfaces
+
+Les différentes interfaces que nous avons définis pour les handlers  des évènements et les comportements.
+
+- BehaviorItemI : C'est une interface pour gérer les comportements.
+- CmdHandlerI : Interface pour gérer l'évènement fin de commande.
+- EventHandlerI : Interface pour attendre un évènement.
+- HandlerListenerI : Interface pour attendre la fin d'un handler.
+
+
+#####      e. item
+
+Dans ce package on trouve les implémentations de l'interface BehaviorItemI.
+Ces item sont utilisés dans une même liste c'est pourquoi elle on un interface commune.
+
+- BehaviorFileItem : Représente un comportement qui a été importé ou téléchargé.
+- NativeBehaviorItem :  Représente un comportement "natif". Le code de ces comportements est inclus dans le code de l'application ce sont les comportements par défaut.
+
+#####      f. listener
+
+Nous trouvons dans ce package tous nos listeners et handlers.
+
+- CmdHandler : Implémentation de CmdHandlerI. 
+- HandlerListner  : Implémentation de HandlerListenerI.
+- RobHelperListener : Implementation de RoboboServiceHelper.Listener, ce listener est utilisé pour surveiller la création du Robobo manager. Le Robobo manager permet d'interagir avec le robot.(Voir code du projet [robobo](https://bitbucket.org/mytechia/robobo-framework))
+- StatusListener : Ce listener est utilisé pour détecter les fins de commandes(i.e Dans les moteurs ne sont plus en mouvements). Le code du projet robobo ne propose pas de manière plus simple de savoir si une commande est terminée. (Voir code du projet [robobo](https://bitbucket.org/mytechia/robobo-framework))
+- WaitEventListener : Le premier type de handler. Ce n'est pas à proprement parler un handler, permet d'attendre un évènement avant de reprendre son exécution.
+- WhenEventListener : Le second type de handler, permet de définir une fonction à appeler lorsqu'un évènement survient.
+
+##### g. loader
+
+Ce package contient la classe BehaviorClassLoader pour charger dynamiquement une classe
+
+##### h. natives
+
+Ce package contient tous les comportements par défaut de l'application. Nous l'avons utilisé pour tester notre framework, sans avoir à compiler les comportements manuellement avant de les tester.
 
 ####   C. Autres
+
 ###  5. Évolution du code
 
