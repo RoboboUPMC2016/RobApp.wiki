@@ -1,7 +1,30 @@
-****# **Manuel du Développeur :**
-# **RobApp** 
+# **Manuel du Développeur :  RobApp** 
 
 ## **Sommaire**
+###  1. Introduction
+###  2. Installation
+####    A. Git
+####    B. Manuel
+###  3. Fonctionnement
+####    A. La gestion des comportements
+####    B. Téléchargement et importation de comportements
+####    C. Le partage
+###  4. Organisation du code
+####    A. L'Application - app
+#####      a. app
+#####      b. adapter
+#####      c. dialog
+#####      d. listener
+####    B. Les comportements - behaviors
+#####      a. app
+#####      a. app
+ 
+####    C. Autres - utils
+
+###  5. Évolution
+     
+     
+      
 
 ###  1. Introduction
   
@@ -61,6 +84,10 @@ Cette fois dans F nous définissons la fonction G comme handler de l'évènement
 
 Durant l'exécution du comportement E2 se produit. L'exécution du comportement n'est pas suspendue, car le handler de E1 est défini dans F est pas dans le comportement de base.
 Maintenant l'évènement E1 se produit, alors comme dans le premier exemple on suspend l'exécution du comportement et on exécute F. Pendant l'exécution de F l'évènement de E se produit, cette fois F est suspendue et la fonction G est exécutée. Une fois G fini on reprend l'exécution de F. C'est la même chose si E2 se produit, comme l'évènement E2 a un handler dans F, F sera suspendu et H exécuté. Une fois F terminé on reprend l'exécution du comportement de base.
+
+#### B.Téléchargement et importation de comportement
+
+#### C.Le partage
    
 
 
@@ -73,11 +100,12 @@ Maintenant l'évènement E1 se produit, alors comme dans le premier exemple on s
 Nous allons parler de l'organisation du code, le code est découpé en trois packages principaux pour plus de lisibilité.
 Nous détaillons chaque le contenue des packages dans les parties suivantes.
 
-#### A. L'Application
-Ce package est décomposé en quatre sous-packages, app, adapter, dialog et listener.
+#### A. L'Application - app
+
+Le package app est décomposé en quatre sous-packages, app, adapter, dialog et listener.
 Il continent toutes les classes utilisées pour l'application c'est-à-dire les activités et ce qui leur est nécessaire pour fonctionner.
 
-##### a. Le package app  
+##### a. Le package activity
   
 Dans le package app vous trouverez toutes les classes des activités de l'application.
 - BaseActivity : L'activité de base , elle permet de gérer la partie commune de toutes les activités, le NavigationDrawer. Toutes nos activité ont un navigation drawer commun, pour simplifier sa création nous avons créé la classe BaseActivity qui permet de gérer la création et la gestion du navigation drawer. Si vous souhaitez créer une activité avec le même navigation drawer vous devez étendre cette classe et appeler la fonction setupNavigationDrawer après avoir définit le layout dans la fonction onCreate. Il faut aussi que vous définissiez les fichiers layout de votre activité correctement en appelant bien le le fichier du navigation drawer. Vous trouverez des exemples en regardant les layouts de nos activités. 
