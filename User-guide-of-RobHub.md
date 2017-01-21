@@ -82,6 +82,7 @@ This interface allows to have the behavior QRcode.
 ![addbehavour](https://cloud.githubusercontent.com/assets/22613169/22176849/94634af4-e00a-11e6-9b4f-2e2e62eee07d.png)
 
 This interface is made to allow the user of RobHub to add their behaviors developed in the social network.
+
 1.Label: This is the name of the behavior
 
 2.Description: This is the description of the behavior
