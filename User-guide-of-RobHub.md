@@ -22,11 +22,19 @@ The last project is [RobDex] (https://github.com/RoboboUPMC2016/RobDex), this pr
 
 ###  1. Connection interface
 
-The connection interfaces are the different HMIs of our authentication system, which allows registration for new users or the connection if we have an account.
+The connection interfaces are the different HMIs of our authentication system, which allows registration for new users or the connection if we have already an account.
 
 ####   A. Signin
 
 ![signin](https://cloud.githubusercontent.com/assets/22613169/22176247/db18dc64-dffd-11e6-87d0-3699961a9761.png)
+
+This interface allows the various users already joining with RobHub to access the RobHub homepage.
+
+
+####   A. Signup
+
+![signup](https://cloud.githubusercontent.com/assets/22613169/22176261/55b0a146-dffe-11e6-927a-58e195ddb328.png)
+
 
 
 
