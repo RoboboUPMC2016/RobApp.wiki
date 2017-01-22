@@ -1,8 +1,8 @@
 # **Manuel du Développeur :  RobApp** 
 
 ## **Sommaire**
-###  [[1. Introduction || 1. Introduction ]]
-###  [[2. Installation || 2. Installation ]]
+###  [[1. Introduction | 1. Introduction]]
+###  [[2. Installation | 2. Installation ]]
 ####    [[A. Git | 2. Installation ]]
 ####    [[B. Manuel | 2. Installation ]]
 ###  [[3. Fonctionnement | 3. Fonctionnement]]
