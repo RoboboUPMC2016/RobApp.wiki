@@ -1,8 +1,6 @@
-Bienvenue Sur le Wiki de RobApp
+# **Manuel du Développeur :  RobApp** 
 
 Ce wiki a été créé pour les développeurs souhaitant reprendre le projet.
-
-# **Manuel du Développeur :  RobApp** 
 
 ## **Sommaire**
 ###  [[1. Introduction | 1. Introduction]]
